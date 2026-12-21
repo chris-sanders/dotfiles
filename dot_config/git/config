@@ -1,0 +1,5 @@
+# Read by git alongside ~/.gitconfig (kept separate so tools that append to ~/.gitconfig, such as
+# `gh auth setup-git`, do not fight chezmoi). The hook lives in agent-workflow, which keeps itself
+# current; a missing directory just means no hooks run. Replaces a repo's own .git/hooks.
+[core]
+	hooksPath = ~/src/agent-workflow/hooks
