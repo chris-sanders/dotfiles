@@ -1,0 +1,17 @@
+[user]
+	email = sanders.chris@gmail.com
+	name = Chris Sanders
+[pull]
+	rebase = true
+[core]
+	editor = nvim
+[pager]
+	branch = false
+{{ with lookPath "gh" -}}
+[credential "https://github.com"]
+	helper = 
+	helper = !{{ . }} auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !{{ . }} auth git-credential
+{{ end -}}

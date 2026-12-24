@@ -1,13 +1,5 @@
 {
   "includeCoAuthoredBy": false,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "autoCompactWindow": 300000
-    },
-    "claude-sonnet-5-5": {
-      "autoCompactWindow": 300000
-    }
-  },
   "hooks": {
     "SessionStart": [
       {
@@ -21,5 +13,14 @@
         ]
       }
     ]
-  }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
+    }
+  }{{ if eq .chezmoi.hostname "devvm" }},
+  "skipDangerousModePermissionPrompt": true{{ end }}
 }

@@ -1,5 +1,31 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "gitlab": {
+      "models": {
+        "duo-chat-gpt-6-2-sol": {
+          "name": "Agentic Chat (GPT-6.2 Sol)",
+          "family": "gpt-sol",
+          "releaseDate": "2026-11-17",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image", "pdf"],
+            "output": ["text"],
+            "temperature": false,
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
+          },
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          }
+        }
+      }
+    }
+  },
   "compaction": {
     "auto": true,
     "buffer": "73.2%",
