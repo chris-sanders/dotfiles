@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Manage a few top-level Codex settings without replacing other local config.
+"""Manage a few Codex settings without replacing other local config.
 
 approval_policy/sandbox_mode: agents (T3 delegates, reviewers) run unattended, so
 Codex must never stop on an approval prompt, even for commands it flags as dangerous.
+features.memories: Codex's own memory, kept under ~/.codex, is off by default.
 """
 
 import re
@@ -13,6 +14,31 @@ SETTINGS = {
     "approval_policy": '"never"',
     "sandbox_mode": '"danger-full-access"',
 }
+FEATURES = {"memories": "true"}
+
+
+def set_features(config: str) -> str:
+    """Set each feature in the [features] table, adding the table when there is none."""
+    lines = config.splitlines()
+    header = re.compile(r"\s*\[\s*features\s*\]\s*(#.*)?$")
+    start = next((i for i, line in enumerate(lines) if header.match(line)), None)
+    if start is None:
+        lines += ["", "[features]"]
+        start = len(lines) - 1
+    end = next(
+        (i for i in range(start + 1, len(lines)) if re.match(r"\s*\[", lines[i])), len(lines)
+    )
+    for key, value in FEATURES.items():
+        setting = f"{key} = {value}"
+        for i in range(start + 1, end):
+            if re.match(rf"\s*{key}\s*=", lines[i]):
+                lines[i] = setting
+                break
+        else:
+            lines.insert(start + 1, setting)
+            end += 1
+    return "\n".join(lines)
+
 
 config = sys.stdin.read()
 for key, value in SETTINGS.items():
@@ -30,4 +56,4 @@ for key, value in SETTINGS.items():
         lines.append(setting)
     config = "\n".join(lines)
 
-sys.stdout.write(config.rstrip() + "\n")
+sys.stdout.write(set_features(config).rstrip() + "\n")
