@@ -7,3 +7,17 @@ if command -v kubectl > /dev/null 2>&1; then
   alias k=kubectl
   compdef _kubectl k
 fi
+
+if [[ -x ~/src/automation/bin/creds ]]; then
+  kprod() {
+    local cfg
+    cfg=$(~/src/automation/bin/creds kubeconfig production) || return
+    kubectl --kubeconfig "$cfg" "$@"
+  }
+
+  kprod-admin() {
+    local cfg
+    cfg=$(~/src/automation/bin/creds kubeconfig production --admin) || return
+    kubectl --kubeconfig "$cfg" "$@"
+  }
+fi
