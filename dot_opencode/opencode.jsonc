@@ -1,0 +1,13 @@
+{
+  // Omnigent gives OpenCode a private global config without the compaction settings.
+  // OpenCode also reads .opencode/ in every parent of the workspace, so this covers
+  // workspaces under $HOME. Keep it the same as ~/.config/opencode/opencode.jsonc.
+  "$schema": "https://opencode.ai/config.json",
+  "compaction": {
+    "auto": true,
+    "buffer": "70%",
+    "keep": {
+      "tokens": 15000
+    }
+  }
+}

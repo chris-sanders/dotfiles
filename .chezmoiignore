@@ -12,7 +12,7 @@ dot_claude/hooks/logs/
 dot_claude/hooks/uv.lock/
 
 # Source-only documentation and tests.
-docs/go-cache-maintenance.md
+docs
 tests/
 {{ if ne .chezmoi.os "linux" }}
 .local/bin/go-cache-maintenance

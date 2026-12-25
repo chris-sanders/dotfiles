@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Manage a few Codex settings without replacing other local config.
 
+model_auto_compact_token_limit: one limit for every model; Codex itself lowers it to
+90% of the context window on models too small for it.
 approval_policy/sandbox_mode: agents (T3 delegates, reviewers) run unattended, so
 Codex must never stop on an approval prompt, even for commands it flags as dangerous.
 features.memories: Codex's own memory, kept under ~/.codex, is off by default.
@@ -10,7 +12,7 @@ import re
 import sys
 
 SETTINGS = {
-    "model_auto_compact_token_limit": "268000",
+    "model_auto_compact_token_limit": "300000",
     "approval_policy": '"never"',
     "sandbox_mode": '"danger-full-access"',
 }
