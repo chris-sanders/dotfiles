@@ -1,0 +1,21 @@
+{{- if and (eq .chezmoi.os "linux") (contains "microsoft" (lower .chezmoi.kernel.osrelease)) -}}
+#!/usr/bin/env bash
+# On WSL the Windows T3 app starts the T3 server without a shell or ~/.t3/service.env.
+# WSLENV is what carries a variable across, so set both as Windows user variables.
+# T3 picks them up when the Windows app is next restarted.
+set -eu
+ps=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
+[ -x "$ps" ] || { echo "wsl-t3-agent-env: powershell.exe not found" >&2; exit 1; }
+cd /mnt/c
+# Pass the script as an argument: on stdin, PowerShell carries on after an error.
+script=$(cat <<'PS'
+$ErrorActionPreference = 'Stop'
+$name = 'AGY_CLI_AUTO_COMPACT_OVERRIDE'
+[Environment]::SetEnvironmentVariable($name, '300000', 'User')
+$old = [Environment]::GetEnvironmentVariable('WSLENV', 'User')
+$keep = @("$old" -split ':' | Where-Object { $_ -and ($_ -split '/')[0] -ne $name })
+[Environment]::SetEnvironmentVariable('WSLENV', (($keep + "$name/u") -join ':'), 'User')
+PS
+)
+"$ps" -NoProfile -NonInteractive -Command "$script"
+{{ end -}}
