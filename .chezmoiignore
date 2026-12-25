@@ -18,4 +18,5 @@ tests/
 .local/bin/go-cache-maintenance
 .config/systemd/user/go-cache-maintenance.service
 .config/systemd/user/go-cache-maintenance.timer
+.config/systemd/user/omnigent-host.service.d/
 {{ end }}
