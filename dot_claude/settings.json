@@ -14,13 +14,8 @@
       }
     ]
   },
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "autoCompactWindow": "auto"
-    },
-    "claude-sonnet-5-5": {
-      "autoCompactWindow": "auto"
-    }
-  }{{ if eq .chezmoi.hostname "devvm" }},
-  "skipDangerousModePermissionPrompt": true{{ end }}
+  "autoCompactWindow": 300000,
+  "model": "opus",
+  "theme": "auto",
+  "skipDangerousModePermissionPrompt": true
 }

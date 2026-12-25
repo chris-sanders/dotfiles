@@ -27,6 +27,8 @@
     "line_length": false,
     "MD018": false
   },
+  // The snippets.* settings only matter where the coc-snippets extension is installed.
+  // Turn it on or off per machine with :CocInstall / :CocUninstall coc-snippets.
   "snippets.ultisnips.directories": [
     "UltiSnips",
     "$PWD/.vim/snips"
